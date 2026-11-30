@@ -58,6 +58,12 @@ Instruments use `SEGMENT:TOKEN` notation (note the **colon**, unlike the REST `_
 > ⚠️ **No MCX prefix is documented for the price feed.** The prefix table lists only NSE, BSE,
 > NFO, BFO, NIDX and BIDX; the page never mentions MCX or commodity. (MCX is documented only for
 > REST quotes, as `MCX_`.)
+>
+> **Observed live (2026-11-30):** `MCX:<SECURITY_ID>` works anyway, in both `ltp` and `quote`
+> mode, for MCX futures and options (e.g. `"MCX:576264"`, CRUDEOIL 18 Dec Fut, and the
+> near-expiry CRUDEOIL options). Ticks come back with the bare token in `instrument`, like every
+> other segment, and the quote payload has the same fields (`open`, `high`, `low`, `close`,
+> `prev_close`, `volume`). Undocumented, so it could change without notice.
 
 ### Subscribe — LTP Mode
 
