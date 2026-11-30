@@ -64,6 +64,17 @@ Instruments use `SEGMENT:TOKEN` notation (note the **colon**, unlike the REST `_
 > near-expiry CRUDEOIL options). Ticks come back with the bare token in `instrument`, like every
 > other segment, and the quote payload has the same fields (`open`, `high`, `low`, `close`,
 > `prev_close`, `volume`). Undocumented, so it could change without notice.
+>
+> **Observed live (2026-11-30), quote payload:** the `quote` frame has no `ltp` key. Its fields
+> are `open`, `high`, `low`, `close`, `prev_close`, `volume`, and `close` is the **last traded
+> price** (it moves tick by tick with the `ltp` frames), not the previous close.
+>
+> **Observed live (2026-11-30), undocumented `full` mode:** `"mode": "full"` streams on NSE, NFO
+> and MCX (no frames for `NIDX:40000001`). Fields: `ltp`, `ltt` (epoch ms), `ltq`, `atp`,
+> `volume`, `total_buy_qty`, `total_sell_qty`, `bid_price`, `ask_price`, `oi`, `open`, `high`,
+> `low`, `close`, `prev_close`. Best bid/ask **price only** - no quantities and no 5-level depth.
+> `total_buy_qty`/`total_sell_qty`, `ltq` and `atp` are often 0. The modes `depth`, `snapquote`
+> and `market_depth` are accepted silently and send nothing.
 
 ### Subscribe — LTP Mode
 
