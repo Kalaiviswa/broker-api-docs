@@ -4,18 +4,34 @@
 
 Real-time market quotes come in three flavors — a full snapshot, a lightweight LTP, and a
 5-level market depth. All three accept the same `scrip-codes` parameter and require the
-`Authorization` header.
+`Authorization` header. **Equity, derivative and MCX commodity instruments are all supported,
+and may be mixed in a single request.**
 
-## Instrument Format
+| Request Type | Path | Description |
+|--------------|------|-------------|
+| `GET` | `/market/quotes/full` | Full market quotes for one or more instruments |
+| `GET` | `/market/quotes/ltp` | Only the LTP for one or more instruments |
+| `GET` | `/market/quotes/mkt` | Market depth for one or more instruments |
 
-Instruments are identified as `SEGMENT_TOKEN`, comma-separated for multiple instruments:
+## Instrument Format (`scrip-codes`)
 
-```
-NSE_3045,NFO_51011
-```
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `scrip-codes` | string | ✅ | Comma-separated identifiers, each `SEGMENT_INSTRUMENTTOKEN` (segment prefix + `SECURITY_ID` from the Instruments file). Example: `NSE_3045,NFO_51011,MCX_495214` |
 
+| Prefix | Instruments | `source` in the instruments master |
+|--------|-------------|------------------------------------|
+| `NSE_` | NSE cash-market scrips | `equity` |
+| `BSE_` | BSE cash-market scrips | `equity` |
+| `NFO_` | NSE equity and index derivatives | `fno` |
+| `MCX_` | MCX commodity futures and options | `mcx` |
+
+- Segments may be mixed freely in one request.
 - `/market/quotes/full` and `/market/quotes/ltp`: up to **1,000 instruments** per request.
 - `/market/quotes/mkt`: one or more instruments (no documented cap).
+
+> ⚠️ Every identifier must resolve — a **single unknown code fails the whole request** with
+> `400` and `Invalid scrip codes or mode`, rather than returning the rest.
 
 ---
 
@@ -25,12 +41,6 @@ Returns a comprehensive snapshot including OHLC, day change, volume, circuit lim
 range, and market depth.
 
 **Endpoint:** `GET /market/quotes/full`
-
-### Query Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `scrip-codes` | string | ✅ | Comma-separated `SEGMENT_TOKEN` identifiers |
 
 ### Request
 
@@ -67,6 +77,35 @@ curl --location 'https://api.indstocks.com/market/quotes/full?scrip-codes=NSE_30
 The full quote embeds the same `market_depth` object documented under
 [Market Depth](#market-depth) below.
 
+### MCX commodity contract
+
+```bash
+curl --location 'https://api.indstocks.com/market/quotes/full?scrip-codes=MCX_495214' \
+--header 'Authorization: YOUR_ACCESS_TOKEN'
+```
+
+A commodity contract returns the same fields as any other instrument, with `open_interest`
+and `open_interest_change` as on a derivative. `upper_circuit` and `lower_circuit` come back
+as **resolved prices**, not the percentages the instruments master carries for MCX
+(excerpt):
+
+```json
+{
+  "status": "success",
+  "data": {
+    "MCX_495214": {
+      "live_price": 225820,
+      "prev_close": 221233,
+      "upper_circuit": 230082,
+      "lower_circuit": 212384
+    }
+  }
+}
+```
+
+> Derivative quotes include `open_interest` and `open_interest_change`; these fields are not
+> shown in the equity example above.
+
 ---
 
 ## LTP Quote
@@ -75,10 +114,8 @@ A lightweight alternative to the full quote that returns only the last traded pr
 
 **Endpoint:** `GET /market/quotes/ltp`
 
-### Request
-
 ```bash
-curl --location 'https://api.indstocks.com/market/quotes/ltp?scrip-codes=NSE_3045' \
+curl --location 'https://api.indstocks.com/market/quotes/ltp?scrip-codes=NSE_3045,MCX_495214' \
 --header 'Authorization: YOUR_ACCESS_TOKEN'
 ```
 
@@ -102,8 +139,6 @@ curl --location 'https://api.indstocks.com/market/quotes/ltp?scrip-codes=NSE_304
 Retrieves 5-level market depth (bid/ask book) for one or more instruments.
 
 **Endpoint:** `GET /market/quotes/mkt`
-
-### Request
 
 ```bash
 curl --location 'https://api.indstocks.com/market/quotes/mkt?scrip-codes=NSE_3045' \
@@ -143,7 +178,7 @@ curl --location 'https://api.indstocks.com/market/quotes/mkt?scrip-codes=NSE_304
 | `aggregate.buy_percentage` / `sell_percentage` | Buy vs sell distribution |
 | `depth[]` | Top 5 levels; each entry has a `buy` and a `sell` side with `quantity` and `price` |
 
-> ⚠️ **Depth quantities and prices are strings, not numbers**, and are **locale-formatted with
-> Indian-grouping commas** (`"5,82,909"`, `"2,318"`). Some values also carry decimals
-> (`"6.00"`). Strip commas before parsing to a number. There is **no order-count field** per
+> ⚠️ In the official example, **depth quantities and prices are strings, not numbers**, and are
+> **locale-formatted with Indian-grouping commas** (`"5,82,909"`, `"2,318"`). Some values also
+> carry decimals (`"6.00"`). Strip commas before parsing. There is **no order-count field** per
 > level.

@@ -2,15 +2,17 @@
 
 > Source: https://api-docs.indstocks.com/portfolio_funds/
 
-Retrieve equity holdings, open positions, and available funds.
+Retrieve equity holdings and open positions (equity, F&O and MCX commodity).
 
 ## Endpoints Overview
 
 | Method | Path | Purpose |
 |--------|------|---------|
 | GET | `/portfolio/holdings` | Equity holdings in the Demat account |
-| GET | `/portfolio/positions` | Open intraday and F&O positions |
-| GET | `/funds` | Available and utilized funds |
+| GET | `/portfolio/positions` | Open positions (intraday, F&O, MCX commodity) |
+
+> `GET /funds` is no longer listed on this page; it is documented on the
+> [Authentication & Users](04-authentication-users.md#get-funds) page.
 
 ---
 
@@ -19,8 +21,6 @@ Retrieve equity holdings, open positions, and available funds.
 Retrieves the user's current equity holdings (stocks held in their Demat account).
 
 **Endpoint:** `GET /portfolio/holdings`
-
-### Request
 
 ```bash
 curl --location 'https://api.indstocks.com/portfolio/holdings' \
@@ -62,36 +62,43 @@ curl --location 'https://api.indstocks.com/portfolio/holdings' \
 | `dp_qty` | number | Quantity already settled into the Demat (DP) account |
 | `dp_avg_price` | number | Average price for the `dp_qty` portion |
 
-> Holdings do **not** include live price or P&L fields. Fetch the current price separately via
-> [Market Quotes](06-market-quotes.md) using `security_id`.
+> Holdings do **not** include live price or P&L fields, and carry no `exchange` field. Fetch the
+> current price separately via [Market Quotes](06-market-quotes.md) using `security_id`.
 
 ---
 
 ## Get Positions
 
-Retrieves open positions including intraday trades and F&O positions.
+Retrieves open positions — intraday trades, F&O positions and **MCX commodity positions**.
 
 **Endpoint:** `GET /portfolio/positions`
 
+```bash
+curl --location 'https://api.indstocks.com/portfolio/positions' \
+--header 'Authorization: YOUR_ACCESS_TOKEN'
+```
+
 ### Query Parameters
 
-| Parameter | Type | Required | Details |
-|-----------|------|----------|---------|
-| `segment` | string | ✅ | `derivative` or `equity` (lowercase) |
-| `product` | string | ✅ | Derivatives: `margin` / `intraday`; Equity: `cnc` / `intraday` (lowercase) |
+Both parameters are now **optional** filters. Called without them, the endpoint returns
+**every open position across all segments and products**.
 
-> Note the casing: portfolio queries take **lowercase** `segment` / `product`, whereas order
-> endpoints take **uppercase**. See [Glossary & Constants](16-glossary.md#core-request-enums).
-
-### Request
+| Parameter | Required | Values | Details |
+|-----------|----------|--------|---------|
+| `segment` | ❌ | `equity`, `derivative`, `commodity` | Positions in this segment only. **Case-insensitive** |
+| `product` | ❌ | `cnc`, `intraday` (equity); `margin`, `intraday` (derivative and commodity) | Narrows to this product within the segment. Case-insensitive. **Must be sent together with `segment`** — on its own it returns `400` |
 
 ```bash
-# Derivative positions
+# Derivative positions held under the MARGIN product
 curl --location 'https://api.indstocks.com/portfolio/positions?segment=derivative&product=margin' \
 --header 'Authorization: YOUR_ACCESS_TOKEN'
 
-# Equity positions
+# Equity positions held under the CNC product
 curl --location 'https://api.indstocks.com/portfolio/positions?segment=equity&product=cnc' \
+--header 'Authorization: YOUR_ACCESS_TOKEN'
+
+# Commodity positions held under the MARGIN product
+curl --location 'https://api.indstocks.com/portfolio/positions?segment=commodity&product=margin' \
 --header 'Authorization: YOUR_ACCESS_TOKEN'
 ```
 
@@ -167,17 +174,19 @@ curl --location 'https://api.indstocks.com/portfolio/positions?segment=equity&pr
 }
 ```
 
+No commodity response example is given; commodity rows use the same fields (see table).
+
 | Field | Type | Description |
 |-------|------|-------------|
 | `position_id` | string | Unique identifier for this position |
 | `security_id` | string | The unique identifier for the instrument |
 | `symbol` | string | The trading symbol for the instrument |
-| `segment` | string | `EQUITY` or `DERIVATIVE` |
-| `product` | string | `MARGIN`, `INTRADAY`, or `CNC`, matching the `product` query parameter |
-| `exchange` | string | `NSE` / `BSE`. **May be empty** for some derivative index positions |
+| `segment` | string | `EQUITY`, `DERIVATIVE` or `COMMODITY` |
+| `product` | string | `MARGIN`, `INTRADAY`, or `CNC` |
+| `exchange` | string | `NSE` / `BSE` / `MCX`. The derivative example shows it **empty** (`""`) |
 | `isin` | string | ISIN of the instrument (equity positions only) |
-| `drv_instrument` | string | Derivative instrument type (e.g. `OPTIDX`, `FUTSTK`). Empty for equity |
-| `drv_expiry_date` | string | Expiry date/time for derivative contracts (e.g. `07/16/2026 14:00`) |
+| `drv_instrument` | string | Contract instrument type (e.g. `OPTIDX`, `FUTSTK`, or **`FUTCOM`/`OPTFUT` for commodity**). Empty for equity |
+| `drv_expiry_date` | string | Expiry date/time for derivative and commodity contracts (e.g. `07/16/2026 14:00`) |
 | `drv_option_type` | string | `CE` or `PE` for options. Absent for futures/equity |
 | `drv_strike_price` | number | Strike price for options. Absent for futures/equity |
 | `net_qty` | number | Net open quantity (buy − sell) |
@@ -185,14 +194,14 @@ curl --location 'https://api.indstocks.com/portfolio/positions?segment=equity&pr
 | `buy_qty` / `buy_avg` | number | Total bought quantity and its average price |
 | `sell_qty` / `sell_avg` | number | Total sold quantity and its average price |
 | `realized_profit` | number | Realized P&L for this position so far today |
-| `day_buy_qty` / `day_buy_val` | number \| null | Same-day buy quantity/value. `null` where not applicable |
+| `day_buy_qty` / `day_buy_val` | number \| null | Same-day buy quantity/value (equity intraday). `null` where not applicable |
 | `day_sell_qty` / `day_sell_val` | number \| null | Same-day sell quantity/value. `null` where not applicable |
 | `cf_buy_qty` / `cf_buy_val` | number \| null | Carried-forward buy quantity/value. `null` where not applicable |
 | `cf_sell_qty` / `cf_sell_val` | number \| null | Carried-forward sell quantity/value. `null` where not applicable |
 
 > `data` is a **flat array** of positions — there is no `net_positions` / `day_positions`
-> grouping. Day vs carry-forward is expressed by the `day_*` and `cf_*` fields on each row,
-> which are `null` (not `0`) when they don't apply.
+> grouping. Day vs carry-forward is expressed by the `day_*` and `cf_*` fields, which are `null`
+> (not `0`) when they don't apply.
 
 > Positions carry no live price or unrealized-P&L field. Only `realized_profit` is returned;
 > compute MTM yourself from `avg_price`, `net_qty`, and a quote.
@@ -201,12 +210,6 @@ curl --location 'https://api.indstocks.com/portfolio/positions?segment=equity&pr
 
 ## Get Funds
 
-Returns fund utilization and availability. See
-[Authentication & Users](04-authentication-users.md#get-funds) for the full response schema.
-
-**Endpoint:** `GET /funds`
-
-```bash
-curl --location 'https://api.indstocks.com/funds' \
---header 'Authorization: YOUR_ACCESS_TOKEN'
-```
+See [Authentication & Users — Get Funds](04-authentication-users.md#get-funds) for the full
+`GET /funds` schema (includes `detailed_avl_balance.comm_option_buy` for commodity option
+buying).
