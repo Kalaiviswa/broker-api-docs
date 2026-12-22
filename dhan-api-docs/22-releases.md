@@ -1,7 +1,22 @@
 <!-- Releases - DhanHQ Ver 2.0 / API Document -->
-# Source: https://dhanhq.co/docs/v2/releases/
+# Source: https://docs.dhanhq.co/api/v2/releases
 
 # Release Notes
+
+## Version 2.6
+*Date: Monday Aug 10, 2026*
+
+Introducing a new Market Analytics section under Data APIs, and CAS Live Feed for the Closing Auction Session.
+
+### New Features
+
+- **Market Analytics** — New Data API section with computed metrics for instruments. [Read more →](https://docs.dhanhq.co/api/v2/market-analytics)
+- **Technical Data** (`POST /data/technical`) — Technical indicator values for an instrument, computed as of the latest closed candle. [Read more →](https://docs.dhanhq.co/api/v2/market-analytics/fetch-technical-data)
+- **Company Info** (`POST /data/companyinfo`) — Company overview, return ratios and shareholding pattern metrics for an equity instrument. [Read more →](https://docs.dhanhq.co/api/v2/market-analytics/company-info)
+- **Market Movers** (`POST /data/marketmovers`) — Top instruments ranked by open interest, volume or price movement. [Read more →](https://docs.dhanhq.co/api/v2/market-analytics/fetch-market-movers)
+- **Live News Headline** (`POST /data/newsheadline`) — Latest news headlines, filterable by category and stock. [Read more →](https://docs.dhanhq.co/api/v2/market-analytics/fetch-news-headline)
+
+- **CAS Live Feed** — Stream Closing Auction Session data over WebSocket. [Read more →](https://docs.dhanhq.co/api/v2/cas-live-feed)
 
 ## Version 2.5.1
 
