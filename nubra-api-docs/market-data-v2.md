@@ -248,7 +248,8 @@ Seen on the production service, not stated in Nubra's documentation:
 - `1s` works for about the last five sessions, at most one hour per request.
 - `1m` reached back at least a year for RELIANCE, and 180 days fit in one request.
   `1d` reached back to February 2015.
-- A candle that starts exactly at `endTime` is included.
+- For `1d`, a candle that starts exactly at `endTime` is included. For `1m` it is left
+  out, as documented.
 - Intraday candles also come from before the open and after the close.
 - Asking for `openInterest` together with prices adds candles without trades, and
   changed the open and low of some thinly traded ones (GOLDM 5m). Ask for it alone.
