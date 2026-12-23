@@ -1,5 +1,11 @@
 # Nubra REST API LLM Builder
 
+> **Read first (added 2026-12-23).** This export dates from 2026-06-18. Its current price,
+> market quotes, historical data, option chain and realtime market data pages describe
+> Market Data V1, which Nubra plans to retire in production by 31 December 2026. The
+> replacement, and other changes since the export, are in
+> [market-data-v2.md](market-data-v2.md).
+
 This file is a bundled, LLM-friendly Markdown export of the Nubra REST API documentation.
 
 - Generated from the REST API documentation set
@@ -1130,6 +1136,9 @@ curl --location --globoff \
 
 Source: docs/rest-api-v3/market-data/current-price.md
 
+> **Market Data V1, being retired.** Nubra plans to switch this off in production by
+> 31 December 2026. Use [market-data-v2.md](market-data-v2.md) for new work.
+
 <a id="page-market-data-current-price"></a>
 <a id="page-market-data-current-price--current-price"></a>
 ## Current Price
@@ -1254,6 +1263,9 @@ Endpoint: optionchains/{instrument}/price
 
 Source: docs/rest-api-v3/market-data/market-quotes.md
 
+> **Market Data V1, being retired.** Nubra plans to switch this off in production by
+> 31 December 2026. Use [market-data-v2.md](market-data-v2.md) for new work.
+
 <a id="page-market-data-market-quotes"></a>
 <a id="page-market-data-market-quotes--market-quotes"></a>
 ## Market Quotes
@@ -1341,6 +1353,9 @@ Use a `ref_id` resolved from the matching exchange instruments master. The endpo
 ---
 
 Source: docs/rest-api-v3/market-data/historical-market-data.md
+
+> **Market Data V1, being retired.** Nubra plans to switch this off in production by
+> 31 December 2026. Use [market-data-v2.md](market-data-v2.md) for new work.
 
 <a id="page-market-data-historical-market-data"></a>
 <a id="page-market-data-historical-market-data--historical-market-data"></a>
@@ -1481,6 +1496,9 @@ Intervals 1 day or more → data for up to 10 years (stocks)
 
 Source: docs/rest-api-v3/market-data/option-chain.md
 
+> **Market Data V1, being retired.** Nubra plans to switch this off in production by
+> 31 December 2026. Use [market-data-v2.md](market-data-v2.md) for new work.
+
 <a id="page-market-data-option-chain"></a>
 <a id="page-market-data-option-chain--option-chain"></a>
 ## Option Chain
@@ -1616,6 +1634,9 @@ Endpoint: optionchains/{instrument}?exchange=NSE&expiry={expiry}
 ---
 
 Source: docs/rest-api-v3/market-data/realtime-data.md
+
+> **Market Data V1, being retired.** Nubra plans to switch this off in production by
+> 31 December 2026. Use [market-data-v2.md](market-data-v2.md) for new work.
 
 <a id="page-market-data-realtime-data"></a>
 <a id="page-market-data-realtime-data--realtime-market-data-websocket"></a>
