@@ -48,7 +48,7 @@ Below is the general JSON body for the **Get Security Info API** request. All **
 | product | M | String | Yes |
 | quantity | 500 | String | Yes |
 | price | 125930 | String | Yes |
-| strike_price | 0 | String | NO (should not be =0 for |
+| strike_price | 0 | String | NO (should not be =0 for future & options, if not essential pass default values) |
 | inst_name | FUTSTK | String | NO (value required** for future & options) future : FUTSTK, FUTIDX options: OPTSTK, OPTIDX for NFO |
 | lot_size | 1 | String | NO (if not essential, need to send default value) |
 

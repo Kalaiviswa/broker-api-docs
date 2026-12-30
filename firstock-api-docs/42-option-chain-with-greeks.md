@@ -37,7 +37,7 @@ https://api.firstock.in/V1/optionChainGreeks
 
 | Field | Type | Mandatory | Description | Example |
 |---|---|---|---|---|
-| userId | string | Yes | Unique identifier for | AB1234 |
+| userId | string | Yes | Unique identifier for your account (same as used during login). | AB1234 |
 | jKey | string | Yes | Active session token obtained from a successful login. | ce1c4471eb95... |
 | exchange | string | Yes | Exchange code. NSE maps to NFO, BSE maps to BFO. | "NSE" |
 | symbol | string | Yes | The underlying symbol or index name. | "NIFTY" |

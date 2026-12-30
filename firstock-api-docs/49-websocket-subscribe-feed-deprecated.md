@@ -2,6 +2,9 @@
 
 > Source: https://firstock.in/api/docs/subscribe-feed-3/
 
+> **Note (conversion):** Firstock has removed this page; the source URL returned 404 on 30 December 2026.
+> Kept for reference only. Use the V2 WebSocket pages.
+
 > *This version will be deprecated soon.*
 
 > This document details how to subscribe to the market feed on the Firstock Websockets.

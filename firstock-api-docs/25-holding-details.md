@@ -35,7 +35,7 @@ Below is the JSON body for the **Holdings API** request. All fields marked **Man
 
 | Field | Type | Mandatory | Description | Example |
 |---|---|---|---|---|
-| userId | string | Yes | Unique identifier for | SU2707 |
+| userId | string | Yes | Unique identifier for your Firstock account (same as used during login). | SU2707 |
 | jKey | string | Yes | Active session token obtained from a successful login. | 135ddfc93f8d0d864bc3ffff3... |
 
 **Request:**

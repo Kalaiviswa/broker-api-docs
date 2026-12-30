@@ -38,7 +38,7 @@ Below is the typical JSON body for the **Position Book API** request. Fields mar
 
 | Field | Type | Mandatory | Description | Example |
 |---|---|---|---|---|
-| userId | string | Yes | Unique identifier for | AB1234 |
+| userId | string | Yes | Unique identifier for your Firstock account (same as used during login). | AB1234 |
 | jKey | string | Yes | Active session token obtained from a successful login. | ce1c4471eb95... |
 
 **Request:**

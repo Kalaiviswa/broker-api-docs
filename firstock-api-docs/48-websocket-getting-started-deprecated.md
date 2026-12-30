@@ -2,6 +2,9 @@
 
 > Source: https://firstock.in/api/docs/getting-started-3/
 
+> **Note (conversion):** Firstock has removed this page; the source URL returned 404 on 30 December 2026.
+> Kept for reference only. Use the V2 WebSocket pages.
+
 ### Introduction
 
 - The WebSocket serves as an advanced technology that enables the establishment of a bi-directional communication channel between a user's browser and a server. Through this, users can seamlessly send messages to a server and receive responses driven by events, eliminating the need for continuous polling of the server for replies.

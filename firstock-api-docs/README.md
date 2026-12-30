@@ -3,9 +3,11 @@
 Unofficial Markdown conversion of the official Firstock Developer API documentation.
 
 > Source: https://firstock.in/api/docs/
+>
+> Last checked against the live site: 30 December 2026 (Developer API version 1.11).
 
 Firstock's Developer API is a REST + WebSocket trading API. It covers login/session
-generation, regular and after-market orders, basket orders, order/trade/position books,
+generation, regular and after-market orders, basket orders, OCO orders, order/trade/position books,
 holdings and limits, product conversion, brokerage and margin calculators, quotes and
 multi-quotes, option chains (with and without Greeks), expiry and index lists, intraday and
 EOD candles, and JSON-based streaming feeds for market data, order updates and position
@@ -61,6 +63,9 @@ updates.
 | 27 | [Modify After Market Order (AMO)](27-modify-after-market-order.md) | https://firstock.in/api/docs/modify-after-market-order-amo/ |
 | 28 | [Basket Orders](28-basket-orders.md) | https://firstock.in/api/docs/basket-orders/ |
 | 29 | [Combined Holdings](29-combined-holdings.md) | https://firstock.in/api/docs/combined-holdings/ |
+| 52 | [Place OCO Order](52-place-oco-order.md) | https://firstock.in/api/docs/place-oco-order/ |
+| 53 | [Modify OCO Order](53-modify-oco-order.md) | https://firstock.in/api/docs/modify-oco-order/ |
+| 54 | [Cancel OCO Order](54-cancel-oco-order.md) | https://firstock.in/api/docs/cancel-oco-order/ |
 
 ### Market Info
 
@@ -79,6 +84,7 @@ updates.
 | 40 | [Time Price Regular Interval](40-time-price-regular-interval.md) | https://firstock.in/api/docs/time-price-regular-interval/ |
 | 41 | [Time Price Day Interval](41-time-price-day-interval.md) | https://firstock.in/api/docs/time-price-day-interval/ |
 | 42 | [Option Chain with Greeks](42-option-chain-with-greeks.md) | https://firstock.in/api/docs/option-chain-with-greeks/ |
+| 55 | [Time Price Seconds Interval (1s)](55-time-price-seconds-interval.md) | Firstock PDF, not on the docs site |
 
 ### WebSocket
 
@@ -120,6 +126,9 @@ Every REST endpoint is a **POST** with a JSON body; there are no path or query p
 | POST | `/V1/placeAfterMarketOrder` | Place an AMO |
 | POST | `/V1/modifyAfterMarketOrder` | Modify an AMO |
 | POST | `/V1/basketOrder` | Place multiple order legs in one request |
+| POST | `/V1/placeOcoOrder` | Place a linked stop-loss + target (OCO) pair |
+| POST | `/V1/modifyOcoOrder` | Modify an OCO pair |
+| POST | `/V1/cancelOcoOrder` | Cancel an OCO pair |
 | POST | `/V1/orderBook` | Order book |
 | POST | `/V1/singleOrderHistory` | Order history for one order number |
 | POST | `/V1/tradeBook` | Trade book |
@@ -142,7 +151,7 @@ Every REST endpoint is a **POST** with a JSON body; there are no path or query p
 | POST | `/V1/getQuote/ltp` | LTP-only quote |
 | POST | `/V1/getMultiQuotes` | Full quotes for multiple instruments |
 | POST | `/V1/getMultiQuotes/ltp` | LTP-only quotes for multiple instruments |
-| POST | `/V1/timePriceSeries` | Historical candles (intraday `1mi`/`2mi`/… and daily `1d`) |
+| POST | `/V1/timePriceSeries` | Historical candles (seconds `1s`–`30s`, intraday `1mi`–`3hr`, daily `1d`) |
 | GET | `/V1/symbols/NSE` | NSE equity symbol file |
 | GET | `/V1/symbols/BSE` | BSE equity symbol file |
 | GET | `/V1/symbols/NFO` | NSE F&O symbol file |
@@ -172,6 +181,11 @@ Every REST endpoint is a **POST** with a JSON body; there are no path or query p
   best bid/ask adjusted by that percentage.
 - **Order slicing:** orders above the exchange freeze quantity are auto-sliced into up to
   10 sub-orders placed in parallel; the response then returns an array of order numbers.
+- **Candle intervals:** `1s`, `3s`, `5s`, `15s`, `30s`, `1mi`, `2mi`, `3mi`, `4mi`, `5mi`, `10mi`,
+  `15mi`, `30mi`, `1hr`, `2hr`, `3hr`, `1d`. Seconds intervals cover the last 2 market days only,
+  and `1s` is capped at 1000 candles per request.
+- **OCO orders:** leg 1 (stop-loss) sends `price`, leg 2 (target) sends `targetPrice`. One trigger
+  must be at or above the LTP and the other below it, otherwise the request fails with a 400.
 - **Rate limits:** 3 req/sec for quotes, 3 req/sec for historical candles, 10 req/sec for
   order placement and all other endpoints (see [09-exceptions-and-errors.md](09-exceptions-and-errors.md);
   note the page also carries a conflicting remark that quote limits dropped to 1 req/sec).
@@ -187,10 +201,14 @@ Every REST endpoint is a **POST** with a JSON body; there are no path or query p
 
 - Firstock ships **two WebSocket generations**. V2 (`/V2/ws`) is current and returns a
   unified JSON object per instrument; the deprecated V1 (`/ws`) pages are kept here
-  (files 48–51) because the older format is still described in the official docs.
-- Both "Time Price Regular Interval" and "Time Price Day Interval" hit the same
-  `/V1/timePriceSeries` endpoint — they differ only in the `interval` field
-  (`1mi`, `2mi`, `5mi`, … vs `1d`).
+  (files 48–51) for reference. Firstock has since removed them from its site (404 on
+  30 December 2026).
+- The regular, day and seconds interval pages all describe the same `/V1/timePriceSeries`
+  endpoint; they differ only in the `interval` field.
+- The sample candle `time` differs between sources: the web pages show `2025-02-10T09:15:00`, the
+  PDF shows `09:15:00 29-12-2026`. `epochTime` is Unix seconds in both.
+- Files 52–55 were added after the first conversion and keep the next free numbers, so existing
+  links still work.
 - The AMO pages document `/V1/placeAfterMarketOrder` and `/V1/modifyAfterMarketOrder`, but
   some curl samples on those pages still use the older `/V1/placeAMO` and `/V1/modifyAMO`
   paths; both are preserved verbatim.

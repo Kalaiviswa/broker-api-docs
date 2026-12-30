@@ -42,7 +42,7 @@ Below is the general JSON body for the Time Price Series (Day Interval) request.
 | tradingSymbol | string | Yes | The symbol or instrument for which to retrieve time-series data. | NIFTY" |
 | startTime | string | Yes | Start date-time in DD-MM-YYYY HH:MM:SS format (24-hour clock). | "09:15:00 23-04-2025" |
 | endTime | string | Yes | End date-time in the same format. | "15:29:00 23-04-2025" |
-| interval | string | Yes | The candle interval, e.g., "1mi", "2mi", "5mi", etc. | 1d" |
+| interval | string | Yes | The candle interval. | 1d" |
 
 **Request**
 

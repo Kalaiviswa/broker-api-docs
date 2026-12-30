@@ -2,6 +2,20 @@
 
 > Source: https://firstock.in/api/docs/change-logs/
 
+### Developer API Version 1.11: Friday 27th November 2026
+
+#### Time Price Series
+
+- **Expanded Interval Support:** Added support for multiple second level intervals, including `3s`, `5s`, `15s`, `30s`.
+
+### Developer API Version 1.10: Wednesday 7th October 2026
+
+#### OCO Orders
+
+- **New API Endpoint:** Introduced /V1/placeOcoOrder, /V1/modifyOcoOrder, and /V1/cancelOcoOrder for managing linked stop-loss/target order pairs.
+- **LTP-Based Validation**: Place and Modify requests are validated against live LTP to ensure trigger prices straddle the current market price before submission.
+- **Leg-Specific Price Fields**: Leg2 now uses a dedicated targetPrice field to distinguish the target leg from the stop-loss leg (Leg1's price).
+
 ### **Developer API Version 1.9 : Monday 20th July 2026**
 
 #### Combined Holdings API

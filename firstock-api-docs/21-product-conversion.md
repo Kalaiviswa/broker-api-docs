@@ -36,7 +36,7 @@ Below is a sample JSON body for the **Product Conversion API** request. All fiel
 
 | Field | Type | Mandatory | Description | Example |
 |---|---|---|---|---|
-| userId | string | Yes | Unique identifier for | AB1234 |
+| userId | string | Yes | Unique identifier for your Firstock account (same as used during login). | AB1234 |
 | jKey | string | Yes | Active session token obtained from a successful login. | ce1c4471eb95... |
 | product | string | Yes | Product type (e.g., "C", "M", "I"). | "C" |
 | tradingSymbol | string | Yes | Symbol or instrument identifier (e.g., "IDEA-EQ", "NIFTY06MAR25C22500"). | "IDEA-EQ" |

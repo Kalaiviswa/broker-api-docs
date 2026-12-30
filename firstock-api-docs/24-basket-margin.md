@@ -36,7 +36,7 @@ Below is a sample JSON body for the **Basket Margin API** request. Fields marked
 
 | Field | Type | Mandatory | Description | Example |
 |---|---|---|---|---|
-| userId | string | Yes | Unique identifier for | AB1234 |
+| userId | string | Yes | Unique identifier for your Firstock account (same as used during login). | AB1234 |
 | jKey | string | Yes | Active session token obtained from a successful login. | ce1c4471eb95... |
 | exchange | string | Yes | Exchange code ("NSE", "BSE", "NFO", etc.). | "NSE" |
 | transactionType | string | Yes | "B" (Buy) or "S" (Sell) for the first order. | "B" |

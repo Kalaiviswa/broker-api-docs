@@ -218,7 +218,8 @@ If the session token is invalid or required fields are missing, you may receive 
   - Maintain a valid jKey. If INVALID_JKEY arises, prompt the user to log in or refresh their session.
 3. **Interval Management**
 
-  - The interval can be "1mi", "2mi", "5mi", etc. Confirm accepted intervals with Firstock docs.
+  - The interval can be specified as a parameter, supporting the following values: 3s, 5s, 15s, 30s, 1mi, 2mi, 3mi, 4mi, 5mi, 10mi, 15mi, 30mi, 1hr, 2hr, and 3hr.
+  - (Conversion note) For `1s` candles and the limits on seconds intervals, see [Time Price Seconds Interval](55-time-price-seconds-interval.md).
 4. **Time Range**
 
   - Ensure startTime < endTime. The API typically returns data from the start to the end date-time inclusively or exclusively depending on server logic.

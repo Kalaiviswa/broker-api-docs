@@ -2,6 +2,9 @@
 
 > Source: https://firstock.in/api/docs/order-update-feed/
 
+> **Note (conversion):** Firstock has removed this page; the source URL returned 404 on 30 December 2026.
+> Kept for reference only. Use the V2 WebSocket pages.
+
 > This document details how to get order feed on the Firstock Websockets.
 
 ## Overview
